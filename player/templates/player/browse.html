@@ -1,0 +1,247 @@
+{% extends "player/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="browse-container">
+    <h1 class="page-title">둘러보기</h1>
+
+    <!-- 인기 음악 -->
+    <section class="browse-section">
+        <h2 class="section-title">🔥 인기 음악</h2>
+        <div class="songs-grid">
+            {% for song in all_songs %}
+            <a href="{% url 'song_detail' song.id %}" class="grid-song-card">
+                <div class="grid-cover-wrap">
+                    {% if song.cover_image %}
+                        <img src="{{ song.cover_image.url }}" class="grid-cover">
+                    {% else %}
+                        <div class="grid-cover placeholder">🎵</div>
+                    {% endif %}
+                    <div class="grid-play-btn">▶</div>
+                </div>
+                <div class="grid-song-info">
+                    <p class="grid-song-title">{{ song.title }}</p>
+                    <p class="grid-song-artist">{{ song.artist.name }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 아티스트 -->
+    <section class="browse-section">
+        <h2 class="section-title">🎤 아티스트</h2>
+        <div class="artist-grid">
+            {% for artist in artists %}
+            <div class="artist-card">
+                <div class="artist-avatar">
+                    {{ artist.name|slice:":1" }}
+                </div>
+                <p class="artist-name">{{ artist.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 앨범 -->
+    <section class="browse-section">
+        <h2 class="section-title">💿 앨범</h2>
+        <div class="album-grid">
+            {% for album in albums %}
+            <div class="album-card">
+                <div class="album-cover">💿</div>
+                <p class="album-title">{{ album.title }}</p>
+                <p class="album-artist">{{ album.artist.name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<style>
+.browse-container {
+    padding: 30px;
+}
+
+.page-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.browse-section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.grid-song-card {
+    text-decoration: none;
+    color: white;
+    background: #181818;
+    padding: 15px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.grid-song-card:hover {
+    background: #282828;
+}
+
+.grid-cover-wrap {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.grid-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.grid-cover.placeholder {
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.grid-play-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    background: #1db954;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.grid-song-card:hover .grid-play-btn {
+    opacity: 1;
+}
+
+.grid-song-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.grid-song-artist {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 아티스트 그리드 */
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.artist-card {
+    text-align: center;
+    background: #181818;
+    padding: 20px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.artist-card:hover {
+    background: #282828;
+}
+
+.artist-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.artist-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* 앨범 그리드 */
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.album-card {
+    background: #181818;
+    padding: 15px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.album-card:hover {
+    background: #282828;
+}
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    margin-bottom: 12px;
+}
+
+.album-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.album-artist {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+{% endblock %}

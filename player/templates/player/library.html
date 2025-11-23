@@ -1,0 +1,184 @@
+{% extends "player/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="library-container">
+    <h1 class="page-title">보관함</h1>
+
+    <!-- 빠른 링크 -->
+    <section class="quick-links">
+        <a href="{% url 'liked_songs' %}" class="quick-link-card">
+            <div class="quick-icon">❤️</div>
+            <div class="quick-info">
+                <p class="quick-title">좋아요 표시한 음악</p>
+                <p class="quick-count">{{ liked_count }}곡</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- 최근 재생 -->
+    <section class="library-section">
+        <h2 class="section-title">🕐 최근 재생</h2>
+        
+        {% if recent_plays %}
+        <div class="recent-list">
+            {% for play in recent_plays %}
+            <a href="{% url 'song_detail' play.song.id %}" class="recent-item">
+                <div class="recent-cover-wrap">
+                    {% if play.song.cover_image %}
+                        <img src="{{ play.song.cover_image.url }}" class="recent-cover">
+                    {% else %}
+                        <div class="recent-cover placeholder">🎵</div>
+                    {% endif %}
+                </div>
+                <div class="recent-info">
+                    <p class="recent-title">{{ play.song.title }}</p>
+                    <p class="recent-artist">{{ play.song.artist.name }}</p>
+                </div>
+                <div class="recent-time">
+                    {{ play.played_at|timesince }} 전
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p style="font-size: 48px; margin-bottom: 20px;">🎵</p>
+            <h2>최근 재생 기록이 없습니다</h2>
+            <p style="color: #aaa; margin-top: 10px;">음악을 재생하면 여기에 표시됩니다</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+.library-container {
+    padding: 30px;
+}
+
+.page-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.quick-link-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.2s;
+}
+
+.quick-link-card:hover {
+    transform: translateY(-4px);
+}
+
+.quick-icon {
+    font-size: 64px;
+    margin-right: 20px;
+}
+
+.quick-info {
+    flex: 1;
+}
+
+.quick-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.quick-count {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.library-section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: #181818;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    transition: background 0.2s;
+}
+
+.recent-item:hover {
+    background: #282828;
+}
+
+.recent-cover-wrap {
+    margin-right: 15px;
+}
+
+.recent-cover {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.recent-cover.placeholder {
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.recent-info {
+    flex: 1;
+}
+
+.recent-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+.recent-artist {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+}
+
+.recent-time {
+    font-size: 14px;
+    color: #888;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+</style>
+{% endblock %}

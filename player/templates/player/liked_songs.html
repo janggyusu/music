@@ -1,0 +1,166 @@
+{% extends "player/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <div class="header-icon">❤️</div>
+        <div class="header-info">
+            <p class="header-label">재생목록</p>
+            <h1 class="header-title">좋아요 표시한 음악</h1>
+            <p class="header-meta">{{ liked_songs.count }}곡</p>
+        </div>
+    </div>
+
+    <div class="songs-grid">
+        {% for song in liked_songs %}
+        <a href="{% url 'song_detail' song.id %}" class="grid-song-card">
+            <div class="grid-cover-wrap">
+                {% if song.cover_image %}
+                    <img src="{{ song.cover_image.url }}" class="grid-cover">
+                {% else %}
+                    <div class="grid-cover placeholder">🎵</div>
+                {% endif %}
+                <div class="grid-play-btn">▶</div>
+            </div>
+            <div class="grid-song-info">
+                <p class="grid-song-title">{{ song.title }}</p>
+                <p class="grid-song-artist">{{ song.artist.name }}</p>
+            </div>
+        </a>
+        {% empty %}
+        <div class="empty-state">
+            <p style="font-size: 48px; margin-bottom: 20px;">❤️</p>
+            <h2>좋아요 표시한 음악이 없습니다</h2>
+            <p style="color: #aaa; margin-top: 10px;">마음에 드는 음악에 좋아요를 눌러보세요</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.page-container {
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+}
+
+.header-icon {
+    font-size: 80px;
+    margin-right: 30px;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.header-title {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.header-meta {
+    font-size: 16px;
+    opacity: 0.8;
+    margin: 5px 0 0;
+}
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.grid-song-card {
+    text-decoration: none;
+    color: white;
+    background: #181818;
+    padding: 15px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.grid-song-card:hover {
+    background: #282828;
+}
+
+.grid-cover-wrap {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.grid-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.grid-cover.placeholder {
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.grid-play-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    background: #1db954;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.grid-song-card:hover .grid-play-btn {
+    opacity: 1;
+}
+
+.grid-song-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.grid-song-artist {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+}
+</style>
+{% endblock %}

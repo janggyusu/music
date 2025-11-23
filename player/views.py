@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Count
-from .models import Song, Likes, PlayHistory, Artist, Album
+from .models import Song, Likes, PlayHistory, Artist, Album, User
 
 
 # ==============================
@@ -73,4 +73,48 @@ def song_detail(request, song_id):
         "likes_count": likes_count,
         "liked": liked,
         "songs_count": songs_count,
+    })
+
+
+# ==============================
+# 좋아요 표시한 음악 페이지
+# ==============================
+def liked_songs(request):
+    # 현재 사용자(임시로 user_id=1)가 좋아요한 곡들
+    liked_songs = Song.objects.filter(likes__user_id=1).order_by('-likes__id')
+    
+    return render(request, "player/liked_songs.html", {
+        "liked_songs": liked_songs,
+    })
+
+
+# ==============================
+# 둘러보기 페이지
+# ==============================
+def browse(request):
+    # 장르별, 아티스트별 등 다양한 카테고리
+    all_songs = Song.objects.all().order_by('-view_count')[:20]
+    artists = Artist.objects.all()[:12]
+    albums = Album.objects.all()[:12]
+    
+    return render(request, "player/browse.html", {
+        "all_songs": all_songs,
+        "artists": artists,
+        "albums": albums,
+    })
+
+
+# ==============================
+# 보관함 페이지
+# ==============================
+def library(request):
+    # 최근 재생 기록
+    recent_plays = PlayHistory.objects.filter(user_id=1).order_by('-played_at')[:20]
+    
+    # 좋아요한 곡 수
+    liked_count = Likes.objects.filter(user_id=1).count()
+    
+    return render(request, "player/library.html", {
+        "recent_plays": recent_plays,
+        "liked_count": liked_count,
     })

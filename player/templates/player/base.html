@@ -13,88 +13,203 @@
     <link rel="stylesheet" href="{% static 'player/css/home.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- 새로운 사이드바/하단 플레이어 스타일 -->
+    <!-- YouTube Music 스타일 -->
     <style>
-        body {
-            margin: 0;
-            background: #0f0f0f;
-            font-family: 'Nanum Gothic', sans-serif;
-            color: #fff;
+        * {
+            box-sizing: border-box;
         }
 
-        /* ===== 왼쪽 사이드바 ===== */
+        body {
+            margin: 0;
+            background: #030303;
+            font-family: 'Nanum Gothic', 'Roboto', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== 왼쪽 사이드바 (YouTube Music 스타일) ===== */
         .sidebar {
-            width: 220px;
-            background: #181818;
+            width: 240px;
+            background: #212121;
             position: fixed;
             top: 0;
-            bottom: 0;
-            padding: 25px 15px;
+            bottom: 90px;
+            padding: 16px 12px;
+            overflow-y: auto;
+            z-index: 100;
         }
 
         .sidebar .logo {
-            font-size: 22px;
-            margin-bottom: 35px;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .sidebar-item {
-            padding: 12px 0;
-            color: #ccc;
-            font-size: 17px;
+            padding: 10px 12px;
+            color: #aaa;
+            font-size: 14px;
+            font-weight: 500;
             text-decoration: none;
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            margin-bottom: 4px;
         }
 
         .sidebar-item:hover {
-            color: #1db954;
+            background: #303030;
+            color: #fff;
+        }
+
+        .sidebar-item.active {
+            background: #303030;
+            color: #fff;
         }
 
         /* ===== 메인 레이아웃 ===== */
         .content-area {
             margin-left: 240px;
-            padding: 30px;
-            padding-bottom: 120px; /* 하단 플레이어 공간 확보 */
+            padding: 0;
+            padding-bottom: 90px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a1a1a 0%, #030303 300px);
         }
 
-        /* ===== 하단 고정 플레이어 ===== */
+        /* ===== 하단 고정 플레이어 (YouTube Music 스타일) ===== */
         .bottom-player {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            height: 90px;
-            background: #181818;
-            border-top: 1px solid #333;
+            height: 72px;
+            background: #212121;
+            border-top: 1px solid #303030;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 25px;
+            padding: 0 16px;
+            z-index: 200;
         }
 
         .bp-left {
             display: flex;
             align-items: center;
+            flex: 1;
+            min-width: 180px;
         }
 
         .bp-cover {
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
             margin-right: 12px;
             background: #333;
+            object-fit: cover;
+        }
+
+        .bp-info {
+            flex: 1;
+        }
+
+        .bp-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0;
+            color: #fff;
+        }
+
+        .bp-artist {
+            font-size: 12px;
+            margin: 2px 0 0;
+            color: #aaa;
+        }
+
+        .bp-center {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            justify-content: center;
         }
 
         .bp-center button {
             background: none;
             border: none;
             color: #fff;
-            font-size: 26px;
-            margin: 0 10px;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bp-center button:hover {
+            background: #303030;
+        }
+
+        .bp-center button.play-btn {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .bp-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            justify-content: flex-end;
+            min-width: 180px;
+        }
+
+        .bp-right input[type="range"] {
+            width: 100px;
+            height: 4px;
+            background: #404040;
+            border-radius: 2px;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .bp-right input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
             cursor: pointer;
         }
 
-        .bp-right input {
-            width: 120px;
+        /* 스크롤바 스타일 */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #404040;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
         }
     </style>
 
@@ -102,22 +217,14 @@
 
 <body>
 
-    <!-- 기존 네비게이션 유지 -->
-    <nav class="navbar">
-        <div class="logo">MELON 클론</div>
-        <ul class="nav-menu">
-            <li><a href="/">전체곡</a></li>
-        </ul>
-    </nav>
-
-    <!-- 새로운 사이드바 추가 -->
+    <!-- 사이드바 -->
     <aside class="sidebar">
         <div class="logo">🎵 Music</div>
 
-        <a href="/" class="sidebar-item">🏠 홈</a>
-        <a href="#" class="sidebar-item">🎧 둘러보기</a>
-        <a href="#" class="sidebar-item">📁 보관함</a>
-        <a href="#" class="sidebar-item">➕ 새 재생목록</a>
+        <a href="{% url 'home' %}" class="sidebar-item">🏠 홈</a>
+        <a href="{% url 'browse' %}" class="sidebar-item">🎧 둘러보기</a>
+        <a href="{% url 'library' %}" class="sidebar-item">📁 보관함</a>
+        <a href="{% url 'liked_songs' %}" class="sidebar-item">❤️ 좋아요 표시한 음악</a>
     </aside>
 
     <!-- 메인 콘텐츠 -->
@@ -126,23 +233,24 @@
         {% endblock %}
     </div>
 
-    <!-- 하단 플레이어 추가 -->
+    <!-- 하단 플레이어 -->
     <footer class="bottom-player">
         <div class="bp-left">
             <div class="bp-cover"></div>
-            <div>
-                <div>재생 중인 음악 없음</div>
-                <div style="font-size:14px;color:#aaa;">-</div>
+            <div class="bp-info">
+                <p class="bp-title">재생 중인 음악 없음</p>
+                <p class="bp-artist">-</p>
             </div>
         </div>
 
         <div class="bp-center">
             <button>⏮</button>
-            <button>▶</button>
+            <button class="play-btn">▶</button>
             <button>⏭</button>
         </div>
 
         <div class="bp-right">
+            <span style="font-size: 18px; cursor: pointer;">🔊</span>
             <input type="range" min="0" max="1" step="0.01" value="0.7">
         </div>
     </footer>
