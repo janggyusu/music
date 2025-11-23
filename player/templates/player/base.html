@@ -1,0 +1,151 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Melon Clone</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 기존 스타일 -->
+    <link rel="stylesheet" href="{% static 'player/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'player/css/home.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 새로운 사이드바/하단 플레이어 스타일 -->
+    <style>
+        body {
+            margin: 0;
+            background: #0f0f0f;
+            font-family: 'Nanum Gothic', sans-serif;
+            color: #fff;
+        }
+
+        /* ===== 왼쪽 사이드바 ===== */
+        .sidebar {
+            width: 220px;
+            background: #181818;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            padding: 25px 15px;
+        }
+
+        .sidebar .logo {
+            font-size: 22px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar-item {
+            padding: 12px 0;
+            color: #ccc;
+            font-size: 17px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar-item:hover {
+            color: #1db954;
+        }
+
+        /* ===== 메인 레이아웃 ===== */
+        .content-area {
+            margin-left: 240px;
+            padding: 30px;
+            padding-bottom: 120px; /* 하단 플레이어 공간 확보 */
+        }
+
+        /* ===== 하단 고정 플레이어 ===== */
+        .bottom-player {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            background: #181818;
+            border-top: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .bp-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .bp-cover {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            margin-right: 12px;
+            background: #333;
+        }
+
+        .bp-center button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 26px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .bp-right input {
+            width: 120px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- 기존 네비게이션 유지 -->
+    <nav class="navbar">
+        <div class="logo">MELON 클론</div>
+        <ul class="nav-menu">
+            <li><a href="/">전체곡</a></li>
+        </ul>
+    </nav>
+
+    <!-- 새로운 사이드바 추가 -->
+    <aside class="sidebar">
+        <div class="logo">🎵 Music</div>
+
+        <a href="/" class="sidebar-item">🏠 홈</a>
+        <a href="#" class="sidebar-item">🎧 둘러보기</a>
+        <a href="#" class="sidebar-item">📁 보관함</a>
+        <a href="#" class="sidebar-item">➕ 새 재생목록</a>
+    </aside>
+
+    <!-- 메인 콘텐츠 -->
+    <div class="content-area">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- 하단 플레이어 추가 -->
+    <footer class="bottom-player">
+        <div class="bp-left">
+            <div class="bp-cover"></div>
+            <div>
+                <div>재생 중인 음악 없음</div>
+                <div style="font-size:14px;color:#aaa;">-</div>
+            </div>
+        </div>
+
+        <div class="bp-center">
+            <button>⏮</button>
+            <button>▶</button>
+            <button>⏭</button>
+        </div>
+
+        <div class="bp-right">
+            <input type="range" min="0" max="1" step="0.01" value="0.7">
+        </div>
+    </footer>
+
+</body>
+</html>

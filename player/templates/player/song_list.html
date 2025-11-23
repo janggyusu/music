@@ -1,0 +1,24 @@
+{% extends "player/base.html" %}
+{% block content %}
+{% load static %}
+<h2>전체 음악</h2>
+
+<div class="song-list">
+    {% for s in songs %}
+    <a href="/song/{{ s.id }}/" class="song-card">
+        <div class="song-thumb">
+            {% if s.cover_image %}
+                <img src="{{ s.cover_image.url }}">
+            {% else %}
+                <div class="no-img">NO IMAGE</div>
+            {% endif %}
+        </div>
+        <div class="song-meta">
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.artist.name }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% endblock %}

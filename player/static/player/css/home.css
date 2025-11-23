@@ -1,0 +1,137 @@
+body {
+    background: #0f0f0f;
+    color: white;
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 전체 레이아웃 */
+.home-container {
+    display: flex;
+}
+
+/* ======= 사이드바 ======= */
+.sidebar {
+    width: 240px;
+    background: #111;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    position: fixed;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-img {
+    width: 30px;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+}
+
+.menu-item {
+    font-size: 18px;
+    padding: 12px 0;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    opacity: 1;
+    font-weight: bold;
+}
+
+.new-playlist-btn {
+    margin-top: 20px;
+    color: #00c853;
+}
+
+/* ======= 메인 ======= */
+.main-content {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+}
+
+.search-bar {
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 400px;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+/* ======= 섹션 ======= */
+.section-title {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.song-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.song-card {
+    width: 150px;
+    text-decoration: none;
+    color: white;
+}
+
+.song-cover-wrap {
+    position: relative;
+}
+
+.song-cover {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.play-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: white;
+    color: black;
+    padding: 5px 8px;
+    border-radius: 50%;
+    font-size: 14px;
+    display: none;
+}
+
+.song-cover-wrap:hover .play-btn {
+    display: block;
+}
+
+.song-title {
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.song-artist {
+    font-size: 12px;
+    opacity: 0.7;
+}

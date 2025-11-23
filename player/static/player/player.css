@@ -1,0 +1,163 @@
+/* ============ 전체 페이지 ============ */
+.player-page {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    color: white;
+    background: #121212;
+    font-family: 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* 상단 시간 */
+.player-top {
+    text-align: right;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ============ 곡 정보 ============ */
+.player-main {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.song-title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.song-artist {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+/* 커버 이미지 */
+.cover-wrap {
+    width: 80%;
+    margin: 0 auto 20px;
+}
+
+.cover-image {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.cover-placeholder {
+    width: 100%;
+    height: 300px;
+    background: #333;
+    border-radius: 15px;
+}
+
+/* ============ 좋아요 라인 ============ */
+.like-row {
+    margin: 15px 0;
+}
+
+.like-btn {
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.like-count {
+    margin-left: 7px;
+    font-size: 18px;
+}
+
+/* ============ 가사 ============ */
+.lyrics-box {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 10px;
+    height: 160px;
+    overflow-y: auto;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.lyrics-placeholder {
+    opacity: 0.5;
+}
+
+/* ============ 플레이어 ============ */
+.audio-section {
+    margin-top: 10px;
+}
+
+/* 재생 시간 */
+.progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+#currentTime, #totalTime {
+    width: 40px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* 프로그래스바 */
+#progressBarContainer {
+    position: relative;
+    width: 70%;
+    height: 6px;
+    background: #3a3a3a;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+#progressBar {
+    height: 6px;
+    background: #00c73c;
+    width: 0%;
+    border-radius: 3px;
+}
+
+#progressThumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #00c73c;
+    pointer-events: all;
+}
+
+/* ============ 컨트롤 버튼 ============ */
+.control-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.ctrl-btn {
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.ctrl-btn.big {
+    font-size: 40px;
+}
+
+.ctrl-btn.disabled {
+    opacity: 0.2;
+    pointer-events: none;
+}
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
