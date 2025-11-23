@@ -8,4 +8,5 @@ urlpatterns = [
     path('liked/', views.liked_songs, name='liked_songs'),    # 좋아요 표시한 음악
     path('browse/', views.browse, name='browse'),             # 둘러보기
     path('library/', views.library, name='library'),          # 보관함
+    path('search/', views.search, name='search'),             # 검색
 ]

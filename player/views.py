@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.db.models import Count
+from django.db.models import Count, Q
 from .models import Song, Likes, PlayHistory, Artist, Album, User
 
 
@@ -117,4 +117,25 @@ def library(request):
     return render(request, "player/library.html", {
         "recent_plays": recent_plays,
         "liked_count": liked_count,
+    })
+
+
+# ==============================
+# 검색 기능
+# ==============================
+def search(request):
+    query = request.GET.get('q', '')
+    results = []
+    
+    if query:
+        # 노래 제목, 아티스트 이름, 앨범 제목으로 검색
+        results = Song.objects.filter(
+            Q(title__icontains=query) |
+            Q(artist__name__icontains=query) |
+            Q(album__title__icontains=query)
+        ).distinct()[:50]
+    
+    return render(request, "player/search.html", {
+        "query": query,
+        "results": results,
     })

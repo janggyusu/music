@@ -9,7 +9,10 @@
 
         <!-- 상단 검색 -->
         <div class="search-bar">
-            <input type="text" placeholder="노래, 앨범, 아티스트 검색" style="background: #232323; border: none; color: #fff; padding: 12px 16px; border-radius: 4px; width: 400px; font-size: 14px;">
+            <form method="GET" action="{% url 'search' %}" style="display: flex; gap: 12px;">
+                <input type="text" name="q" placeholder="노래, 앨범, 아티스트 검색" style="background: #232323; border: none; color: #fff; padding: 12px 16px; border-radius: 4px; width: 400px; font-size: 14px;">
+                <button type="submit" style="background: #ff1744; border: none; color: #fff; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 500;">검색</button>
+            </form>
         </div>
 
         <!-- 다시 듣기 -->
@@ -18,16 +21,25 @@
 
             <div class="song-slider">
                 {% for s in top_songs %}
-                <a href="{% url 'song_detail' s.id %}" class="song-card">
-                    <div class="song-cover-wrap">
-                        <img src="{{ s.cover_image.url }}" class="song-cover">
-                        <div class="play-btn">▶</div>
-                    </div>
-                    <div class="song-info">
-                        <p class="song-title">{{ s.title }}</p>
-                        <p class="song-artist">{{ s.artist.name }}</p>
-                    </div>
-                </a>
+                <div class="song-card" style="position: relative;">
+                    <a href="{% url 'song_detail' s.id %}" style="text-decoration: none; color: inherit;">
+                        <div class="song-cover-wrap">
+                            <img src="{{ s.cover_image.url }}" class="song-cover">
+                        </div>
+                        <div class="song-info">
+                            <p class="song-title">{{ s.title }}</p>
+                            <p class="song-artist">{{ s.artist.name }}</p>
+                        </div>
+                    </a>
+                    {% if s.audio_file %}
+                    <button class="play-btn" onclick="playSong({
+                        title: '{{ s.title|escapejs }}',
+                        artist: '{{ s.artist.name|escapejs }}',
+                        cover: '{% if s.cover_image %}{{ s.cover_image.url }}{% endif %}',
+                        audio: '{{ s.audio_file.url }}'
+                    }); event.stopPropagation();">▶</button>
+                    {% endif %}
+                </div>
                 {% endfor %}
             </div>
         </section>
@@ -38,16 +50,25 @@
 
             <div class="song-slider">
                 {% for s in latest_songs %}
-                <a href="{% url 'song_detail' s.id %}" class="song-card">
-                    <div class="song-cover-wrap">
-                        <img src="{{ s.cover_image.url }}" class="song-cover">
-                        <div class="play-btn">▶</div>
-                    </div>
-                    <div class="song-info">
-                        <p class="song-title">{{ s.title }}</p>
-                        <p class="song-artist">{{ s.artist.name }}</p>
-                    </div>
-                </a>
+                <div class="song-card" style="position: relative;">
+                    <a href="{% url 'song_detail' s.id %}" style="text-decoration: none; color: inherit;">
+                        <div class="song-cover-wrap">
+                            <img src="{{ s.cover_image.url }}" class="song-cover">
+                        </div>
+                        <div class="song-info">
+                            <p class="song-title">{{ s.title }}</p>
+                            <p class="song-artist">{{ s.artist.name }}</p>
+                        </div>
+                    </a>
+                    {% if s.audio_file %}
+                    <button class="play-btn" onclick="playSong({
+                        title: '{{ s.title|escapejs }}',
+                        artist: '{{ s.artist.name|escapejs }}',
+                        cover: '{% if s.cover_image %}{{ s.cover_image.url }}{% endif %}',
+                        audio: '{{ s.audio_file.url }}'
+                    }); event.stopPropagation();">▶</button>
+                    {% endif %}
+                </div>
                 {% endfor %}
             </div>
         </section>

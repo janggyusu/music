@@ -36,143 +36,39 @@
             {% endif %}
         </div>
 
-        <!-- 오디오 플레이어 -->
-        <div class="audio-section">
-            {% if song.audio_file %}
-                <audio id="audioPlayer">
-                    <source src="{{ song.audio_file.url }}" type="audio/mpeg">
-                </audio>
+        <!-- 컨트롤 버튼 -->
+        <div class="control-row" style="margin-top: 30px;">
+            <button id="shuffleBtn" class="ctrl-btn">🔀</button>
+
+            {% if prev_song %}
+                <a href="{% url 'song_detail' prev_song.id %}" class="ctrl-btn">⏮</a>
             {% else %}
-                <p>오디오 파일이 없습니다.</p>
+                <button class="ctrl-btn disabled">⏮</button>
             {% endif %}
 
-            <!-- 진행 바 -->
-            <div class="progress-row">
-                <span id="currentTime">0:00</span>
-
-                <div id="progressBarContainer">
-                    <div id="progressBar"></div>
-                    <div id="progressThumb"></div>
-                </div>
-
-                <span id="totalTime">0:00</span>
-            </div>
-
-            <!-- 볼륨 -->
-            <div class="volume-row">
-                <span>🔊</span>
-                <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1">
-            </div>
-
-            <!-- 컨트롤 버튼 -->
-            <div class="control-row">
-
-                <button id="shuffleBtn" class="ctrl-btn">🔀</button>
-
-                {% if prev_song %}
-                    <a href="{% url 'song_detail' prev_song.id %}" class="ctrl-btn">⏮</a>
-                {% else %}
-                    <button class="ctrl-btn disabled">⏮</button>
-                {% endif %}
-
-                <!-- 🔥 전역 플레이어 호출 버튼 -->
-                <button id="globalPlayBtn"
+            <!-- 재생 버튼 -->
+            {% if song.audio_file %}
+                <button id="playBtn"
                         class="ctrl-btn big"
                         onclick="playSong({
-                            title: '{{ song.title }}',
-                            artist: '{{ song.artist.name }}',
-                            cover: '{% if song.cover_image %}{{ song.cover_image.url }}{% else %}''{% endif %}',
+                            title: '{{ song.title|escapejs }}',
+                            artist: '{{ song.artist.name|escapejs }}',
+                            cover: '{% if song.cover_image %}{{ song.cover_image.url }}{% endif %}',
                             audio: '{{ song.audio_file.url }}'
                         })">▶</button>
+            {% else %}
+                <button class="ctrl-btn big disabled">▶</button>
+            {% endif %}
 
-                {% if next_song %}
-                    <a href="{% url 'song_detail' next_song.id %}" class="ctrl-btn">⏭</a>
-                {% else %}
-                    <button class="ctrl-btn disabled">⏭</button>
-                {% endif %}
+            {% if next_song %}
+                <a href="{% url 'song_detail' next_song.id %}" class="ctrl-btn">⏭</a>
+            {% else %}
+                <button class="ctrl-btn disabled">⏭</button>
+            {% endif %}
 
-                <button id="repeatBtn" class="ctrl-btn">🔁</button>
-            </div>
-
+            <button id="repeatBtn" class="ctrl-btn">🔁</button>
         </div>
+
     </div>
 </div>
-
-{% if song.audio_file %}
-<script>
-    const audio = document.getElementById('audioPlayer');
-    const progressBar = document.getElementById('progressBar');
-    const progressThumb = document.getElementById('progressThumb');
-    const progressContainer = document.getElementById('progressBarContainer');
-    const currentTimeSpan = document.getElementById('currentTime');
-    const totalTimeSpan = document.getElementById('totalTime');
-
-    let isDragging = false;
-
-    function formatTime(sec) {
-        sec = Math.floor(sec);
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${m}:${s < 10 ? "0" + s : s}`;
-    }
-
-    audio.addEventListener('loadedmetadata', () => {
-        totalTimeSpan.textContent = formatTime(audio.duration);
-    });
-
-    audio.addEventListener('timeupdate', () => {
-        if (!isDragging) {
-            const percent = (audio.currentTime / audio.duration) * 100;
-            progressBar.style.width = percent + "%";
-            progressThumb.style.left = percent + "%";
-            currentTimeSpan.textContent = formatTime(audio.currentTime);
-        }
-    });
-
-    /** 클릭 이동 */
-    progressContainer.addEventListener('click', (e) => {
-        const rect = progressContainer.getBoundingClientRect();
-        const pos = e.clientX - rect.left;
-        const ratio = pos / rect.width;
-        audio.currentTime = audio.duration * ratio;
-        progressBar.style.width = ratio * 100 + "%";
-        progressThumb.style.left = ratio * 100 + "%";
-    });
-
-    /** 드래그 */
-    progressThumb.addEventListener('mousedown', () => {
-        isDragging = true;
-        audio.pause();
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-
-        const rect = progressContainer.getBoundingClientRect();
-        let pos = e.clientX - rect.left;
-        pos = Math.max(0, Math.min(pos, rect.width));
-
-        const ratio = pos / rect.width;
-
-        progressBar.style.width = ratio * 100 + "%";
-        progressThumb.style.left = ratio * 100 + "%";
-        currentTimeSpan.textContent = formatTime(audio.duration * ratio);
-    });
-
-    document.addEventListener('mouseup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-
-        const rect = progressContainer.getBoundingClientRect();
-        let pos = e.clientX - rect.left;
-        pos = Math.max(0, Math.min(pos, rect.width));
-
-        const ratio = pos / rect.width;
-
-        audio.currentTime = audio.duration * ratio;
-        audio.play();
-    });
-</script>
-
-{% endif %}
 {% endblock %}
